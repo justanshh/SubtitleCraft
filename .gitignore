@@ -1,0 +1,10 @@
+backups/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Internal notes kept local, not published
+PROJECT_CONTEXT.md
+SESSION_CHANGELOG.md
+submission.md
+RustX_Subtitle_Generator.jsx
