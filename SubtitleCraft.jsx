@@ -206,6 +206,7 @@ var SubtitleCraftAPI = (function (thisObj) {
             .split("\n");
 
         var index = 0;
+        var timestampCount = 0;
         while (index < lines.length) {
             var line = trim(lines[index]);
             if (!line) {
@@ -213,8 +214,11 @@ var SubtitleCraftAPI = (function (thisObj) {
                 continue;
             }
 
-            // Optional cue number before the timestamp.
+            // Optional cue number before the timestamp. Only a number that
+            // continues the sequence is a cue number; a numeric text line such
+            // as "1984" must stay in the cue text.
             if (/^\d+$/.test(line) &&
+                parseInt(line, 10) === timestampCount + 1 &&
                 index + 1 < lines.length &&
                 isSrtTimestampLine(lines[index + 1])) {
                 index++;
@@ -237,6 +241,7 @@ var SubtitleCraftAPI = (function (thisObj) {
             var start = srtSeconds(match[1], match[2], match[3], match[4]);
             var end = srtSeconds(match[5], match[6], match[7], match[8]);
             index++;
+            timestampCount++;
 
             var textLines = [];
             while (index < lines.length) {
@@ -247,6 +252,7 @@ var SubtitleCraftAPI = (function (thisObj) {
                 }
                 if (isSrtTimestampLine(next)) break;
                 if (/^\d+$/.test(next) &&
+                    parseInt(next, 10) === timestampCount + 1 &&
                     index + 1 < lines.length &&
                     isSrtTimestampLine(lines[index + 1])) {
                     break;
@@ -284,12 +290,15 @@ var SubtitleCraftAPI = (function (thisObj) {
             .replace(/\r/g, "\n")
             .split("\n");
         var result = [];
+        var timestampCount = 0;
 
         for (var i = 0; i < lines.length; i++) {
             if (looksLikeTimestampLine(lines[i])) {
+                timestampCount++;
                 if (result.length &&
                     /^\d+$/.test(trim(result[result.length - 1]))) {
-                    result.pop();
+                    var lastNumber = parseInt(trim(result[result.length - 1]), 10);
+                    if (lastNumber === timestampCount) result.pop();
                 }
                 continue;
             }
@@ -306,7 +315,7 @@ var SubtitleCraftAPI = (function (thisObj) {
     var SENTENCE_ABBREVIATIONS = {
         "mr": 1, "mrs": 1, "ms": 1, "dr": 1, "prof": 1, "sr": 1, "jr": 1,
         "st": 1, "vs": 1, "etc": 1, "e.g": 1, "i.e": 1, "p.m": 1, "a.m": 1,
-        "u.s": 1, "no": 1, "fig": 1, "approx": 1, "dept": 1, "est": 1
+        "u.s": 1, "fig": 1, "approx": 1, "dept": 1, "est": 1
     };
 
     function shouldMergeSentence(previous, next) {
@@ -323,8 +332,8 @@ var SubtitleCraftAPI = (function (thisObj) {
         var tokens = prev.split(/\s+/);
         var lastToken = tokens[tokens.length - 1];
 
-        // Initials: "J." + "K. Rowling"
-        if (/^[A-Z]\.$/.test(lastToken) && /^[A-Z]\./.test(nextText)) return true;
+        // Initials: "J." + "K. Rowling" and "J. K." + "Rowling"
+        if (/^[A-Z]\.$/.test(lastToken) && /^[A-Z]/.test(nextText)) return true;
 
         var word = lastToken
             .replace(/["')\]]+$/g, "")

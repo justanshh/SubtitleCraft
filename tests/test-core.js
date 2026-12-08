@@ -135,6 +135,28 @@ check(
     api.stripSrtMarkup("1\n00:00:01,000 --> 00:00:02,000\nWorld"),
     "World"
 );
+check(
+    "stripSrtMarkup keeps numeric narration",
+    api.stripSrtMarkup("1984\n00:00:01,000 --> 00:00:02,000\nBig Brother"),
+    "1984\nBig Brother"
+);
+check(
+    "stripSrtMarkup keeps non-sequential numbers",
+    api.stripSrtMarkup("1\n00:00:01,000 --> 00:00:02,000\nA\n7\n00:00:03,000 --> 00:00:04,000\nB"),
+    "A\n7\nB"
+);
+
+// A numeric cue text line is not mistaken for a cue number
+const numericCue = [
+    "1",
+    "00:00:01,000 --> 00:00:02,000",
+    "1984",
+    "00:00:03,000 --> 00:00:04,000",
+    "Next"
+].join("\n");
+check("parseSrt numeric cue text", api.parseSrt(numericCue).length, 2);
+check("parseSrt numeric cue text value", api.parseSrt(numericCue)[0].text, "1984");
+check("parseSrt numeric cue text next", api.parseSrt(numericCue)[1].text, "Next");
 
 // Text splitting
 check(
@@ -177,6 +199,16 @@ check(
     "splitSentences abbreviation",
     api.splitSentences("Mr. Smith arrived at 5 p.m. yesterday."),
     ["Mr. Smith arrived at 5 p.m. yesterday."]
+);
+check(
+    "splitSentences no is not an abbreviation",
+    api.splitSentences("I said no. She left."),
+    ["I said no.", " She left."]
+);
+check(
+    "splitSentences initials",
+    api.splitSentences("J. K. Rowling wrote it."),
+    ["J. K. Rowling wrote it."]
 );
 check(
     "splitSentences two sentences",

@@ -1,57 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="SubtitleCraft - subtitle generator for EffectCraft by justAnsh">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="SubtitleCraft - subtitle generator for EffectCraft by justAnsh">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#09090c"/>
-      <stop offset="0.58" stop-color="#111116"/>
-      <stop offset="1" stop-color="#1c130d"/>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121120"/>
+      <stop offset="0.52" stop-color="#191625"/>
+      <stop offset="1" stop-color="#2b1a20"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff8a3d"/>
-      <stop offset="1" stop-color="#ff5f1f"/>
-    </linearGradient>
-    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff7626" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#ff7626" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.65">
-      <stop offset="0" stop-color="#ff7626" stop-opacity="0.30"/>
+    <radialGradient id="glowOrange" cx="0.12" cy="0.98" r="0.55">
+      <stop offset="0" stop-color="#ff7626" stop-opacity="0.34"/>
       <stop offset="1" stop-color="#ff7626" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.045"/>
-    </pattern>
+    <radialGradient id="glowPurple" cx="0.92" cy="0.02" r="0.55">
+      <stop offset="0" stop-color="#8b7bf7" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#8b7bf7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="craft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ded8ff"/>
+      <stop offset="1" stop-color="#8b7bf7"/>
+    </linearGradient>
+    <radialGradient id="previewGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7626" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#b06cf0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b06cf0" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="300" fill="url(#bg)"/>
-  <rect width="1200" height="300" fill="url(#dots)"/>
-  <rect width="1200" height="300" fill="url(#glow)"/>
-  <rect x="0" y="0" width="6" height="300" fill="url(#accent)"/>
-
   <g font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">
-    <text x="72" y="118" fill="#f7f7f9" font-size="66" font-weight="800" letter-spacing="5">SUBTITLECRAFT</text>
-    <text x="74" y="158" fill="#a7a7b2" font-size="24" font-weight="400" letter-spacing="0.4">Subtitle generator for EffectCraft</text>
+    <rect width="1280" height="720" fill="url(#page)"/>
+    <rect width="1280" height="720" fill="url(#glowOrange)"/>
+    <rect width="1280" height="720" fill="url(#glowPurple)"/>
 
+    <!-- Frame -->
+    <rect x="38" y="52" width="1204" height="628" rx="26" fill="#0f0f18" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- Top labels -->
+    <circle cx="48" cy="32" r="5" fill="#ff7626"/>
+    <text x="62" y="36.5" font-size="13" font-weight="600" letter-spacing="3" fill="#a29bb8">PLUGINCRAFT <tspan fill="#6f6888">/</tspan> OFFICIAL PLUGIN</text>
+    <rect x="1086" y="19" width="152" height="28" rx="14" fill="#8b7bf7" fill-opacity="0.10" stroke="#8b7bf7" stroke-opacity="0.35"/>
+    <text x="1162" y="37.5" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="1.5" fill="#b9b1f5">EFFECTCRAFT PANEL</text>
+
+    <!-- Panel mock -->
+    <rect x="72" y="108" width="548" height="440" rx="16" fill="#14141e" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="92" y="146" font-size="20" font-weight="700" fill="#ff7626">SubtitleCraft</text>
+    <text x="92" y="164" font-size="10" letter-spacing="1.6" fill="#8d8aa3">SUBTITLE GENERATOR</text>
+    <rect x="556" y="128" width="22" height="11" rx="3" fill="#2a2a38"/>
+    <rect x="586" y="128" width="22" height="11" rx="3" fill="#2a2a38"/>
+
+    <!-- Tabs -->
+    <rect x="92" y="180" width="66" height="24" rx="4" fill="#22222e" stroke="#3c3c50"/>
+    <text x="125" y="196" text-anchor="middle" font-size="10.5" fill="#f0eef7">Content</text>
+    <rect x="162" y="180" width="50" height="24" rx="4" fill="#171722" stroke="#2b2b3a"/>
+    <text x="187" y="196" text-anchor="middle" font-size="10.5" fill="#9a97ad">Style</text>
+    <rect x="216" y="180" width="54" height="24" rx="4" fill="#171722" stroke="#2b2b3a"/>
+    <text x="243" y="196" text-anchor="middle" font-size="10.5" fill="#9a97ad">Motion</text>
+    <rect x="274" y="180" width="54" height="24" rx="4" fill="#171722" stroke="#2b2b3a"/>
+    <text x="301" y="196" text-anchor="middle" font-size="10.5" fill="#9a97ad">Layout</text>
+
+    <!-- Property cells -->
     <g>
-      <rect x="73" y="184" width="104" height="30" rx="15" fill="#ff7626" fill-opacity="0.13"/>
-      <rect x="73.5" y="184.5" width="103" height="29" rx="14.5" fill="none" stroke="#ff7626" stroke-opacity="0.5"/>
-      <text x="93" y="205" fill="#ffa366" font-size="16" font-weight="700" letter-spacing="1">v1.0.0</text>
+      <rect x="92" y="216" width="248" height="42" rx="6" fill="#101018" stroke="#2b2b3a"/>
+      <text x="103" y="232" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#8d8aa3">SPLIT</text>
+      <text x="103" y="249" font-size="12" fill="#e8e6f0">Sentences</text>
+
+      <rect x="352" y="216" width="248" height="42" rx="6" fill="#101018" stroke="#2b2b3a"/>
+      <text x="363" y="232" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#8d8aa3">LINES</text>
+      <text x="363" y="249" font-size="12" fill="#e8e6f0">2-line wrap</text>
+
+      <rect x="92" y="266" width="248" height="42" rx="6" fill="#101018" stroke="#2b2b3a"/>
+      <text x="103" y="282" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#8d8aa3">PRESET</text>
+      <text x="103" y="299" font-size="12" fill="#e8e6f0">Cinematic</text>
+
+      <rect x="352" y="266" width="248" height="42" rx="6" fill="#101018" stroke="#2b2b3a"/>
+      <text x="363" y="282" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#8d8aa3">CASE</text>
+      <text x="363" y="299" font-size="12" fill="#e8e6f0">As typed</text>
     </g>
 
-    <g>
-      <rect x="189" y="184" width="176" height="30" rx="15" fill="#ffffff" fill-opacity="0.05"/>
-      <rect x="189.5" y="184.5" width="175" height="29" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
-      <text x="207" y="205" fill="#cfcfd8" font-size="16" font-weight="500">by justAnsh</text>
+    <!-- SRT sample -->
+    <rect x="92" y="320" width="508" height="146" rx="6" fill="#101018" stroke="#2b2b3a"/>
+    <g font-family="Consolas, JetBrains Mono, Courier New, monospace">
+      <text x="110" y="344" font-size="11" fill="#8d8aa3">1</text>
+      <text x="110" y="362" font-size="10.5" fill="#7f7c94">00:00:01,000 --&gt; 00:00:03,500</text>
+      <text x="110" y="410" font-size="11" fill="#8d8aa3">2</text>
+      <text x="110" y="428" font-size="10.5" fill="#7f7c94">00:00:04,000 --&gt; 00:00:06,000</text>
+    </g>
+    <text x="110" y="380" font-size="12.5" fill="#e8e6f0">Every frame tells a story.</text>
+    <text x="110" y="446" font-size="12.5" font-style="italic" fill="#e8e6f0">Now the words can tell it too.</text>
+
+    <!-- Panel footer -->
+    <text x="100" y="512" font-size="10" fill="#77748c">2,000 subtitle layers max</text>
+    <rect x="468" y="492" width="120" height="32" rx="5" fill="#ff7626"/>
+    <text x="528" y="513" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b1208">GENERATE</text>
+
+    <!-- Bottom strip -->
+    <text x="50" y="650" font-size="11" letter-spacing="2" fill="#77748c"><tspan font-weight="700" fill="#b9b4c9">SUBTITLECRAFT</tspan> V1.0.0</text>
+    <text x="1230" y="650" text-anchor="end" font-size="11" letter-spacing="2" fill="#77748c">FREE FOR EFFECTCRAFT</text>
+
+    <!-- Right column -->
+    <line x1="700" y1="132" x2="738" y2="132" stroke="#8b7bf7" stroke-width="1.5"/>
+    <text x="750" y="136" font-size="11" font-weight="600" letter-spacing="2.5" fill="#b9b1f5">SUBTITLES, CRAFTED</text>
+
+    <text x="698" y="232" font-size="78" font-weight="800" letter-spacing="-1" fill="#f4f2fb">Subtitle</text>
+    <text x="698" y="316" font-size="78" font-weight="800" letter-spacing="-1" fill="url(#craft)">Craft</text>
+
+    <text x="700" y="364" font-size="17" fill="#a9a5bd">Turn narration or SRT into editable, animated</text>
+    <text x="700" y="392" font-size="17" fill="#a9a5bd">subtitle layers &#8212; right inside EffectCraft.</text>
+
+    <!-- Feature pills -->
+    <g font-size="10.5" fill="#c9c5da">
+      <rect x="700" y="414" width="112" height="28" rx="14" fill="#1c1a2a" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="756" y="432" text-anchor="middle">7 style presets</text>
+      <rect x="822" y="414" width="98" height="28" rx="14" fill="#1c1a2a" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="871" y="432" text-anchor="middle">SRT timings</text>
+      <rect x="930" y="414" width="126" height="28" rx="14" fill="#1c1a2a" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="993" y="432" text-anchor="middle">Fade &#183; Slide &#183; Pop</text>
+      <rect x="1066" y="414" width="112" height="28" rx="14" fill="#1c1a2a" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1122" y="432" text-anchor="middle">One undo step</text>
     </g>
 
-    <text x="72" y="256" fill="#6f6f7a" font-size="15" letter-spacing="2.4">PLUGINCRAFT  ·  FREEWARE  ·  SCRIPTS FOR EFFECTCRAFT</text>
+    <!-- Preview card -->
+    <rect x="700" y="452" width="480" height="178" rx="14" fill="#14121e" stroke="#ffffff" stroke-opacity="0.07"/>
+    <circle cx="1060" cy="540" r="122" fill="url(#previewGlow)"/>
 
-    <!-- Subtitle line motif -->
-    <g transform="translate(820, 78)">
-      <rect x="0" y="18" width="300" height="30" rx="8" fill="#ffffff" fill-opacity="0.10"/>
-      <rect x="40" y="68" width="240" height="26" rx="7" fill="#ffffff" fill-opacity="0.07"/>
-      <rect x="72" y="114" width="166" height="24" rx="7" fill="#ff7626" fill-opacity="0.22"/>
-      <rect x="0" y="158" width="300" height="1.5" fill="url(#rule)"/>
-      <text x="0" y="190" fill="#7d7d88" font-size="14" letter-spacing="1.5">EDITABLE · TIMED · STYLED LAYERS</text>
-    </g>
+    <rect x="728" y="488" width="196" height="26" rx="4" fill="#0b0a11" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="738" y="505" font-size="11" fill="#ddd9e8">Every frame tells a story.</text>
+    <rect x="728" y="526" width="206" height="26" rx="4" fill="#0b0a11" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="738" y="543" font-size="11" fill="#ddd9e8">Now the words can tell it too.</text>
+
+    <circle cx="1138" cy="540" r="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
+    <path d="M1134 530 L1134 550 L1150 540 Z" fill="#e8e4f5"/>
   </g>
 </svg>
